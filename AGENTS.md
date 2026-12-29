@@ -3,7 +3,8 @@
 Read README.md, docs/RAG_Phinha.md and docs/SOURCES.md before changing this package.
 This repository contains training, evaluation and inference for B4T only.
 
-Use README.md for the reader's setup, inference and recovery path. The technical
+Use README.md for the plain-language introduction and docs/REPRODUCE.md for the
+reader's setup, inference and recovery path. The technical
 report in docs/RAG_Phinha.md is the short review path; docs/METHOD.md keeps exact
 implementation details and historical comparisons. docs/TRAINING.md owns the
 training/evaluation commands; docs/SOURCES.md owns provenance and compliance.

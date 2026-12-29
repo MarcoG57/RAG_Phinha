@@ -61,7 +61,7 @@ matches. The score on the challenge match remains unknown.
 
 ## Reproduction
 
-Follow [README](../README.md#regenerate-the-submission) to regenerate the CSV
+Follow [Install and run](REPRODUCE.md#regenerate-the-submission) to regenerate the CSV
 on CPU with the included 24 weight files. Those instructions include the expected
 file fingerprint and the validation commands. Two fresh Windows CPU predictions
 produced identical files and passed the official validator.
