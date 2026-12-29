@@ -47,11 +47,10 @@ In the code and the documents, the method is called **B4T**.
 
 ## Files
 
-- `src/possession/`: data readers, features, GRU training/prediction, decoding and scoring.
-- `scripts/`: acquisition, training, ensemble construction, evaluation and CSV validation.
-- `models/casti-ens4-joint-tta-c2/`: the selected model only.
-- [Technical report](docs/RAG_Phinha.md) and [LaTeX source](docs/report/main.tex): method, development results and limitations.
-- [Sources](docs/SOURCES.md): fixed dataset versions and provenance boundaries.
+- `src/possession/`: the code that reads the data, runs the models and picks the labels.
+- `scripts/`: the commands to train, run and check it.
+- `models/`: the trained weights, ready to use.
+- `tests/`: automatic tests, with made-up data.
 
 ## License
 
