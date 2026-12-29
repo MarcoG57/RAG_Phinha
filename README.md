@@ -1,24 +1,48 @@
-# RAG_Phinha: B4T possession estimation
+# RAG_Phinha
 
-B4T estimates who controls the ball in each of the 199,319 BAR-ATH video frames.
-A frame is one image in the video. The labels are H for the home team,
-A for the away team, D for dead ball, and X outside the scored periods.
-The input is automatic tracking of players and the ball, plus match metadata.
-The pipeline uses no video, fixed D interval or Smart Tagging.
+**Which football team has the ball?** RAG_Phinha works it out for every frame of
+a match from the positions of the players and the ball, without using the video.
 
-You can reproduce the CSV on a standard computer processor (CPU), without a
-graphics card or new training. The 24 included weight files contain the learned
-model parameters. The model card records their configuration and provenance.
-Training and evaluation code are also included. Match data, generated CSVs and
-training outputs stay outside the repository.
+Marco Giamberduca, Adrián Castaño and Ariel Alvano made it for the
+[More Than a Hack 2027](https://github.com/metrica-sports/more-than-a-hack-2027)
+hackathon, in Python and PyTorch.
+
+## How it works
+
+1. **It reads the positions.** Automatic tracking says where the players and the
+   ball are in each frame. A frame is one image in the video. The data often has
+   gaps and errors, such as a ball that disappears.
+2. **Four models give their estimate.** Between them, they learned from 36 other
+   matches. Each one estimates which team has the ball and whether play is stopped.
+3. **It picks the most likely story.** The ball does not change teams many times a
+   second, so the last step only accepts a change when there is enough evidence.
+
+The result is one label for each of the 199,319 frames of the challenge match:
+
+| Label | Meaning |
+|---|---|
+| `H` | The home team has the ball |
+| `A` | The away team has the ball |
+| `D` | Play is stopped (dead ball) |
+| `X` | Outside the scored periods |
+
+In the code and the documents, the method is called **B4T**. The
+[reading guide](docs/RAG_Phinha.md) has its results on other matches and its limits.
+
+## Where to go next
 
 | I want to | Start here |
 |---|---|
-| Understand the method | [Reading guide](docs/RAG_Phinha.md) · [PDF](docs/report/RAG_Phinha.pdf) · [LaTeX source](docs/report/main.tex) |
-| Reproduce the CSV on CPU | [Install](#install), then [run inference](#regenerate-the-submission) |
-| Inspect how the method is implemented | [Implementation guide](docs/METHOD.md) |
+| Understand the method | [Reading guide](docs/RAG_Phinha.md) · [PDF report](docs/report/RAG_Phinha.pdf) |
+| Run it on my computer | [Install](#install), then [run inference](#regenerate-the-submission) |
+| See how the code does it | [Implementation guide](docs/METHOD.md) |
 | Train or evaluate the model | [Training and evaluation](docs/TRAINING.md) |
 | Check sources, rights and rules | [Sources and compliance](docs/SOURCES.md) |
+
+A normal computer is enough: it needs no graphics card and no new training, because
+the 24 trained weight files are included. The match data is not in the repository,
+so you need access to it to get the same result. The pipeline uses no fixed D
+interval or Smart Tagging.
 
 ## Install
 
