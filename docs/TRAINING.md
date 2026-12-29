@@ -1,10 +1,10 @@
 # Train and evaluate B4T
 
 To regenerate the CSV with the included 24 weights, follow the
-[CPU inference steps](../README.md#regenerate-the-submission).
+[CPU inference steps](REPRODUCE.md#regenerate-the-submission).
 
 This guide covers training and external evaluation. Use the environment and
-pinned official checkout from [README](../README.md). Prepare the three licensed
+pinned official checkout from [Install and run](REPRODUCE.md#install). Prepare the three licensed
 external sources, train four components, combine them, then evaluate held-out
 matches. Source identities and partition separation are checked before fitting.
 Data and generated models stay ignored. BAR-ATH is reserved for inference.

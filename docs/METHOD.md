@@ -120,6 +120,6 @@ Everything here was measured on external data only.
 
 These runs cover the two-second candidate's predictions in the stated
 environments. The current documentation was reviewed locally. Commands and
-recovery steps are in [README](../README.md); training and evaluation commands
+recovery steps are in [Install and run](REPRODUCE.md); training and evaluation commands
 are in [TRAINING](TRAINING.md). [SOURCES](SOURCES.md#submission-compliance)
 records source versions and the development history.
